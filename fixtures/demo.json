@@ -1,0 +1,393 @@
+[
+  {
+    "action": "publish-buoy-chart",
+    "data": {
+      "item_id": "buoy-reed",
+      "spec": {
+        "bay": "tuppence",
+        "buoy": "reed-pile",
+        "vessels": [
+          "sloop",
+          "ketch"
+        ],
+        "x": 100,
+        "y": 5000,
+        "chart_depth": 400,
+        "swing_limit": 2500,
+        "tide_samples": [
+          {
+            "at": "2026-12-03T11:00:00Z",
+            "height_cm": 10
+          },
+          {
+            "at": "2026-12-03T12:00:00Z",
+            "height_cm": -10
+          },
+          {
+            "at": "2026-12-03T14:00:00Z",
+            "height_cm": 30
+          },
+          {
+            "at": "2026-12-03T16:00:00Z",
+            "height_cm": 60
+          }
+        ],
+        "obstacles": [
+          {
+            "name": "reef",
+            "x": 2850,
+            "y": 5000,
+            "radius": 300
+          }
+        ]
+      },
+      "market": "tuppence-harbor",
+      "revision": 1,
+      "capacity": 2
+    },
+    "expect": {
+      "revision": 1,
+      "changed": true
+    }
+  },
+  {
+    "action": "publish-buoy-chart",
+    "data": {
+      "item_id": "buoy-stone",
+      "spec": {
+        "bay": "tuppence",
+        "buoy": "stone-pile",
+        "vessels": [
+          "sloop",
+          "ketch"
+        ],
+        "x": 100,
+        "y": 5000,
+        "chart_depth": 400,
+        "swing_limit": 2500,
+        "tide_samples": [
+          {
+            "at": "2026-12-03T11:00:00Z",
+            "height_cm": 10
+          },
+          {
+            "at": "2026-12-03T12:00:00Z",
+            "height_cm": -10
+          },
+          {
+            "at": "2026-12-03T14:00:00Z",
+            "height_cm": 30
+          },
+          {
+            "at": "2026-12-03T16:00:00Z",
+            "height_cm": 60
+          }
+        ],
+        "obstacles": [
+          {
+            "name": "reef",
+            "x": 2050,
+            "y": 5000,
+            "radius": 300
+          }
+        ]
+      },
+      "market": "tuppence-harbor",
+      "revision": 1,
+      "capacity": 2
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-transit-draft",
+    "data": {
+      "audience": "coastal-junco",
+      "market": "tuppence-harbor",
+      "request_id": "request-today",
+      "revision": 1,
+      "valid_from": "2026-12-03T10:00:00Z",
+      "valid_until": "2026-12-04T10:00:00Z",
+      "units": 1,
+      "criteria": {
+        "category": "sloop",
+        "bay": "tuppence",
+        "visit": [
+          "2026-12-03T11:30:00Z",
+          "2026-12-03T14:00:00Z"
+        ],
+        "draft_cm": 310,
+        "clearance_cm": 50,
+        "rode_cm": 1200,
+        "length_cm": 600,
+        "preferred_x": 500,
+        "preferred_y": 5500
+      }
+    },
+    "expect": {
+      "revision": 1,
+      "status": "open"
+    }
+  },
+  {
+    "action": "rank-bay-moorings",
+    "data": {
+      "audience": "coastal-junco",
+      "decision_id": "dispatch-list",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "item_ids": [
+        "buoy-reed"
+      ],
+      "exclusions": {
+        "swing_obstruction": 1
+      }
+    }
+  },
+  {
+    "action": "calculate-buoy-clearance",
+    "data": {
+      "audience": "coastal-junco",
+      "item_id": "buoy-reed",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "floor_tide_cm": -10,
+      "minimum_depth_cm": 390,
+      "swing_buffer_cm": 650
+    }
+  },
+  {
+    "action": "hold-buoy",
+    "data": {
+      "audience": "coastal-junco",
+      "decision_id": "dispatch-list",
+      "item_id": "buoy-stone",
+      "commitment_id": "rejected-one",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "error": {
+        "code": "unranked_candidate",
+        "message": "Select an item from the saved decision"
+      }
+    },
+    "error": 409
+  },
+  {
+    "action": "hold-buoy",
+    "data": {
+      "audience": "coastal-junco",
+      "decision_id": "dispatch-list",
+      "item_id": "buoy-reed",
+      "commitment_id": "allocation-one",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "state": "held",
+      "request_revision": 1,
+      "item_revision": 1
+    }
+  },
+  {
+    "action": "publish-buoy-chart",
+    "data": {
+      "item_id": "corrupted-row",
+      "spec": {
+        "bay": "tuppence",
+        "buoy": "reed-pile",
+        "vessels": [
+          "sloop",
+          "ketch"
+        ],
+        "x": 100,
+        "y": 5000,
+        "chart_depth": 400,
+        "swing_limit": 2500,
+        "tide_samples": [
+          {
+            "at": "2026-12-03T11:00:00Z",
+            "height_cm": 10
+          },
+          {
+            "at": "2026-12-03T12:00:00Z",
+            "height_cm": -10
+          },
+          {
+            "at": "2026-12-03T14:00:00Z",
+            "height_cm": 30
+          },
+          {
+            "at": "2026-12-03T16:00:00Z",
+            "height_cm": 60
+          }
+        ],
+        "obstacles": [
+          {
+            "name": "reef",
+            "x": 2850,
+            "y": 5000,
+            "radius": 300
+          }
+        ]
+      },
+      "market": "tuppence-harbor",
+      "revision": 1,
+      "capacity": true
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_action_input",
+        "message": "capacity must be an integer between 0 and 1000"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "confirm-buoy",
+    "data": {
+      "audience": "coastal-junco",
+      "commitment_id": "allocation-one",
+      "as_of": "2026-12-03T10:01:00Z"
+    },
+    "expect": {
+      "state": "committed",
+      "item_id": "buoy-reed"
+    }
+  },
+  {
+    "action": "report-arrival-outcome",
+    "data": {
+      "audience": "coastal-junco",
+      "event_id": "operating-result",
+      "commitment_id": "allocation-one",
+      "observed_at": "2026-12-03T14:00:00Z",
+      "code": "departure_checked"
+    },
+    "expect": {
+      "changed": true,
+      "item_revision": 1
+    }
+  },
+  {
+    "action": "buoy-receipt-summary",
+    "data": {
+      "item_id": "buoy-reed",
+      "item_revision": 1,
+      "as_of": "2026-12-03T14:00:00Z"
+    },
+    "expect": {
+      "samples": 1,
+      "codes": {
+        "departure_checked": 1
+      }
+    }
+  },
+  {
+    "action": "decision-drift",
+    "data": {
+      "audience": "coastal-junco",
+      "decision_id": "dispatch-list",
+      "as_of": "2026-12-03T10:03:00Z"
+    },
+    "expect": {
+      "request_changed": false,
+      "stale_items": [],
+      "expired": false
+    }
+  },
+  {
+    "action": "set-buoy-status",
+    "data": {
+      "item_id": "buoy-reed",
+      "expected_revision": 1,
+      "status": "suspended"
+    },
+    "expect": {
+      "status": "suspended",
+      "revision": 2
+    }
+  },
+  {
+    "action": "rank-bay-moorings",
+    "data": {
+      "audience": "coastal-junco",
+      "decision_id": "post-correction",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "item_ids": [],
+      "exclusions": {
+        "suspended": 1,
+        "swing_obstruction": 1
+      }
+    }
+  },
+  {
+    "action": "rank-bay-moorings",
+    "data": {
+      "audience": "outsider",
+      "decision_id": "member-check",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "error": {
+        "code": "unknown_request",
+        "message": "No matching request for the current audience"
+      }
+    },
+    "error": 404
+  },
+  {
+    "action": "publish-buoy-chart",
+    "data": {
+      "item_id": "invalid-import",
+      "market": "tuppence-harbor",
+      "revision": 1,
+      "capacity": 2,
+      "spec": {
+        "bay": "tuppence",
+        "buoy": "reed-pile",
+        "vessels": [
+          "sloop",
+          "ketch"
+        ],
+        "x": 100,
+        "y": 5000,
+        "chart_depth": 400,
+        "swing_limit": 2500,
+        "tide_samples": [
+          {
+            "at": "2026-12-03T11:00:00Z",
+            "height_cm": 10
+          },
+          {
+            "at": "2026-12-03T11:00:00Z",
+            "height_cm": 2
+          }
+        ],
+        "obstacles": [
+          {
+            "name": "reef",
+            "x": 2850,
+            "y": 5000,
+            "radius": 300
+          }
+        ]
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_action_input",
+        "message": "Tide timestamps cannot repeat"
+      }
+    },
+    "error": 422
+  }
+]
